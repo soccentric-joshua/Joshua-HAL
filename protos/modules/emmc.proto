@@ -1,0 +1,30 @@
+// Source: src/emmc_lib/emmc_lib.h  (class Emmc : public TestBase)
+//
+// Field-numbering rules: numbers start at 1, never renumber, mark removed fields reserved.
+
+syntax = "proto3";
+
+package hal.modules.emmc;
+
+import "common.proto";
+
+// Config for the emmc module.
+// Leave test_names empty to run all available tests.
+//
+// Available tests (in declaration order):
+//   testEmmcPresent
+//   testEmmcCapacity
+//   testEmmcReadWrite
+//   testEmmcSpeed
+//   testEmmcWearLeveling
+message Config {
+  // Names of individual tests to execute; empty list = run all tests.
+  repeated string test_names = 1;
+}
+
+// Result from a single emmc test run.
+message Result {
+  reserved 1;
+  reserved "test_results";
+  repeated hal.common.TestResult results = 2;
+}

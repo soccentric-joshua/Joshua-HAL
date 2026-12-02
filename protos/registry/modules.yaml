@@ -1,0 +1,692 @@
+# protos/registry/modules.yaml
+#
+# Machine-readable manifest of every HAL module exposed over the proto layer.
+#
+# Fields:
+# id - wire identifier (unique, permanent; never reused)
+# source_path - repo-relative path to the C++ header implementing this module
+# proto_package / config_type / result_type - proto contract
+# version - integer; increment when the proto contract changes
+# status - "active" | "deprecated"
+# category - functional grouping
+# modes - supported execution modes
+#
+# Adding a module: append an entry here and create protos/modules/<id>.proto and
+# src/<id>_lib/<id>_lib.{h,cpp}. No other file needs to change.
+modules:
+- id: audio_interfaces
+  name: Audio Interfaces
+  description: Audio interface testing
+  proto_package: hal.modules.audio_interfaces
+  config_type: hal.modules.audio_interfaces.Config
+  result_type: hal.modules.audio_interfaces.Result
+  version: 1
+  status: active
+  category: peripherals
+  source_path: src/audio_interfaces/audio_interfaces.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: camera_interfaces
+  name: Camera Interfaces
+  description: Camera interface testing
+  proto_package: hal.modules.camera_interfaces
+  config_type: hal.modules.camera_interfaces.Config
+  result_type: hal.modules.camera_interfaces.Result
+  version: 1
+  status: active
+  category: peripherals
+  source_path: src/camera_interfaces_lib/camera_interfaces_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: camera_module3
+  name: Camera Module3
+  description: Camera module testing
+  proto_package: hal.modules.camera_module3
+  config_type: hal.modules.camera_module3.Config
+  result_type: hal.modules.camera_module3.Result
+  version: 1
+  status: active
+  category: peripherals
+  source_path: src/camera_module3_lib/camera_module3_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: clock_and_timing
+  name: Clock And Timing
+  description: Clock and timing testing
+  proto_package: hal.modules.clock_and_timing
+  config_type: hal.modules.clock_and_timing.Config
+  result_type: hal.modules.clock_and_timing.Result
+  version: 1
+  status: active
+  category: timing
+  source_path: src/clock_and_timing_lib/clock_and_timing_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+  - MONITORING
+- id: communication_interface
+  name: Communication Interface
+  description: Communication interface testing
+  proto_package: hal.modules.communication_interface
+  config_type: hal.modules.communication_interface.Config
+  result_type: hal.modules.communication_interface.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/communication_interface_lib/communication_interface_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: cpu
+  name: Cpu
+  description: CPU metrics testing
+  proto_package: hal.modules.cpu
+  config_type: hal.modules.cpu.Config
+  result_type: hal.modules.cpu.Result
+  version: 1
+  status: active
+  category: compute
+  source_path: src/cpu_lib/cpu_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+  - MONITORING
+- id: debug_and_development_interfaces
+  name: Debug And Development Interfaces
+  description: Debug interface testing
+  proto_package: hal.modules.debug_and_development_interfaces
+  config_type: hal.modules.debug_and_development_interfaces.Config
+  result_type: hal.modules.debug_and_development_interfaces.Result
+  version: 1
+  status: active
+  category: debug
+  source_path: src/debug_and_development_interfaces/debug_and_development_interfaces.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: deep_learning_accelerator
+  name: Deep Learning Accelerator
+  description: Deep learning accelerator testing
+  proto_package: hal.modules.deep_learning_accelerator
+  config_type: hal.modules.deep_learning_accelerator.Config
+  result_type: hal.modules.deep_learning_accelerator.Result
+  version: 1
+  status: active
+  category: compute
+  source_path: src/deep_learning_accelerator_lib/deep_learning_accelerator_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: display_interfaces
+  name: Display Interfaces
+  description: Display interface testing
+  proto_package: hal.modules.display_interfaces
+  config_type: hal.modules.display_interfaces.Config
+  result_type: hal.modules.display_interfaces.Result
+  version: 1
+  status: active
+  category: peripherals
+  source_path: src/display_interfaces/display_interfaces.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: environmental
+  name: Environmental
+  description: Environmental sensor testing
+  proto_package: hal.modules.environmental
+  config_type: hal.modules.environmental.Config
+  result_type: hal.modules.environmental.Result
+  version: 1
+  status: active
+  category: sensors
+  source_path: src/environmental_lib/environmental_lib.h
+  modes:
+  - SINGLE_SHOT
+  - MONITORING
+  - EVENT_BASED
+- id: ethernet
+  name: Ethernet
+  description: Ethernet testing
+  proto_package: hal.modules.ethernet
+  config_type: hal.modules.ethernet.Config
+  result_type: hal.modules.ethernet.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/ethernet_lib/ethernet_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: ethernet_switch
+  name: Ethernet Switch
+  description: Ethernet switch testing
+  proto_package: hal.modules.ethernet_switch
+  config_type: hal.modules.ethernet_switch.Config
+  result_type: hal.modules.ethernet_switch.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/ethernet_switch_lib/ethernet_switch_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: external_connector
+  name: External Connector
+  description: External connector testing
+  proto_package: hal.modules.external_connector
+  config_type: hal.modules.external_connector.Config
+  result_type: hal.modules.external_connector.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/external_connector_lib/external_connector_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: functional_safety
+  name: Functional Safety
+  description: Functional safety testing
+  proto_package: hal.modules.functional_safety
+  config_type: hal.modules.functional_safety.Config
+  result_type: hal.modules.functional_safety.Result
+  version: 1
+  status: active
+  category: safety
+  source_path: src/functional_safety_lib/functional_safety_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: gnss
+  name: Gnss
+  description: GNSS interface testing
+  proto_package: hal.modules.gnss
+  config_type: hal.modules.gnss.Config
+  result_type: hal.modules.gnss.Result
+  version: 1
+  status: active
+  category: sensors
+  source_path: src/gnss_lib/gnss_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+  - MONITORING
+- id: gpio
+  name: Gpio
+  description: GPIO testing
+  proto_package: hal.modules.gpio
+  config_type: hal.modules.gpio.Config
+  result_type: hal.modules.gpio.Result
+  version: 1
+  status: active
+  category: io
+  source_path: src/gpio_lib/gpio_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: gpu
+  name: Gpu
+  description: GPU metrics testing
+  proto_package: hal.modules.gpu
+  config_type: hal.modules.gpu.Config
+  result_type: hal.modules.gpu.Result
+  version: 1
+  status: active
+  category: compute
+  source_path: src/gpu_lib/gpu_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+  - MONITORING
+- id: imu
+  name: Imu
+  description: IMU sensor testing
+  proto_package: hal.modules.imu
+  config_type: hal.modules.imu.Config
+  result_type: hal.modules.imu.Result
+  version: 1
+  status: active
+  category: sensors
+  source_path: src/imu_lib/imu_lib.h
+  modes:
+  - SINGLE_SHOT
+  - MONITORING
+  - EVENT_BASED
+- id: mcu_interface
+  name: Mcu Interface
+  description: MCU interface testing
+  proto_package: hal.modules.mcu_interface
+  config_type: hal.modules.mcu_interface.Config
+  result_type: hal.modules.mcu_interface.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/mcu_interface_lib/mcu_interface_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: pcie
+  name: Pcie
+  description: PCIe testing
+  proto_package: hal.modules.pcie
+  config_type: hal.modules.pcie.Config
+  result_type: hal.modules.pcie.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/pcie_lib/pcie_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: poe_hat
+  name: Poe Hat
+  description: PoE HAT testing
+  proto_package: hal.modules.poe_hat
+  config_type: hal.modules.poe_hat.Config
+  result_type: hal.modules.poe_hat.Result
+  version: 1
+  status: active
+  category: power
+  source_path: src/poe_hat_lib/poe_hat_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: power_management
+  name: Power Management
+  description: Power management testing
+  proto_package: hal.modules.power_management
+  config_type: hal.modules.power_management.Config
+  result_type: hal.modules.power_management.Result
+  version: 1
+  status: active
+  category: power
+  source_path: src/power_management_lib/power_management_lib.h
+  modes:
+  - SINGLE_SHOT
+  - MONITORING
+  - EVENT_BASED
+- id: reliability
+  name: Reliability
+  description: Reliability testing
+  proto_package: hal.modules.reliability
+  config_type: hal.modules.reliability.Config
+  result_type: hal.modules.reliability.Result
+  version: 1
+  status: active
+  category: safety
+  source_path: src/reliability_lib/reliability_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+  - MONITORING
+- id: security_features
+  name: Security Features
+  description: Security features testing
+  proto_package: hal.modules.security_features
+  config_type: hal.modules.security_features.Config
+  result_type: hal.modules.security_features.Result
+  version: 1
+  status: active
+  category: security
+  source_path: src/security_features_lib/security_features_lib.h
+  modes:
+  - SINGLE_SHOT
+  - MONITORING
+  - EVENT_BASED
+- id: sense_hat
+  name: Sense Hat
+  description: Sense HAT accessory testing
+  proto_package: hal.modules.sense_hat
+  config_type: hal.modules.sense_hat.Config
+  result_type: hal.modules.sense_hat.Result
+  version: 1
+  status: active
+  category: sensors
+  source_path: src/sense_hat_lib/sense_hat_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: serializer_deserializer
+  name: Serializer Deserializer
+  description: Serializer/deserializer testing
+  proto_package: hal.modules.serializer_deserializer
+  config_type: hal.modules.serializer_deserializer.Config
+  result_type: hal.modules.serializer_deserializer.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/serializer_deserializer_lib/serializer_deserializer_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: software_interface
+  name: Software Interface
+  description: Software interface testing
+  proto_package: hal.modules.software_interface
+  config_type: hal.modules.software_interface.Config
+  result_type: hal.modules.software_interface.Result
+  version: 1
+  status: active
+  category: debug
+  source_path: src/software_interface_lib/software_interface_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: storage
+  name: Storage
+  description: Storage testing
+  proto_package: hal.modules.storage
+  config_type: hal.modules.storage.Config
+  result_type: hal.modules.storage.Result
+  version: 1
+  status: active
+  category: storage
+  source_path: src/storage_lib/storage_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: system_integration
+  name: System Integration
+  description: System integration testing
+  proto_package: hal.modules.system_integration
+  config_type: hal.modules.system_integration.Config
+  result_type: hal.modules.system_integration.Result
+  version: 1
+  status: active
+  category: system
+  source_path: src/system_integration_lib/system_integration_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: system_memory
+  name: System Memory
+  description: System memory testing
+  proto_package: hal.modules.system_memory
+  config_type: hal.modules.system_memory.Config
+  result_type: hal.modules.system_memory.Result
+  version: 1
+  status: active
+  category: compute
+  source_path: src/system_memory_lib/system_memory_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: thermal_management
+  name: Thermal Management
+  description: Thermal management testing
+  proto_package: hal.modules.thermal_management
+  config_type: hal.modules.thermal_management.Config
+  result_type: hal.modules.thermal_management.Result
+  version: 1
+  status: active
+  category: sensors
+  source_path: src/thermal_management_lib/thermal_management_lib.h
+  modes:
+  - SINGLE_SHOT
+  - MONITORING
+  - EVENT_BASED
+- id: usb
+  name: Usb
+  description: USB testing
+  proto_package: hal.modules.usb
+  config_type: hal.modules.usb.Config
+  result_type: hal.modules.usb.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/usb_lib/usb_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: video_encode_decode
+  name: Video Encode Decode
+  description: Video encode/decode testing
+  proto_package: hal.modules.video_encode_decode
+  config_type: hal.modules.video_encode_decode.Config
+  result_type: hal.modules.video_encode_decode.Result
+  version: 1
+  status: active
+  category: compute
+  source_path: src/video_encode_decode_lib/video_encode_decode_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: vision_accelerator
+  name: Vision Accelerator
+  description: Vision accelerator testing
+  proto_package: hal.modules.vision_accelerator
+  config_type: hal.modules.vision_accelerator.Config
+  result_type: hal.modules.vision_accelerator.Result
+  version: 1
+  status: active
+  category: compute
+  source_path: src/vision_accelerator_lib/vision_accelerator_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: watchdog_and_reset
+  name: Watchdog And Reset
+  description: Watchdog and reset testing
+  proto_package: hal.modules.watchdog_and_reset
+  config_type: hal.modules.watchdog_and_reset.Config
+  result_type: hal.modules.watchdog_and_reset.Result
+  version: 1
+  status: active
+  category: safety
+  source_path: src/watchdog_and_reset_lib/watchdog_and_reset_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: i2c
+  name: I2C
+  description: I2C bus communication testing
+  proto_package: hal.modules.i2c
+  config_type: hal.modules.i2c.Config
+  result_type: hal.modules.i2c.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/i2c_lib/i2c_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: spi
+  name: Spi
+  description: SPI bus communication testing
+  proto_package: hal.modules.spi
+  config_type: hal.modules.spi.Config
+  result_type: hal.modules.spi.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/spi_lib/spi_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: uart
+  name: Uart
+  description: UART/serial communication testing
+  proto_package: hal.modules.uart
+  config_type: hal.modules.uart.Config
+  result_type: hal.modules.uart.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/uart_lib/uart_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: rtc
+  name: Rtc
+  description: Real-time clock accuracy and persistence testing
+  proto_package: hal.modules.rtc
+  config_type: hal.modules.rtc.Config
+  result_type: hal.modules.rtc.Result
+  version: 1
+  status: active
+  category: timing
+  source_path: src/rtc_lib/rtc_lib.h
+  modes:
+  - SINGLE_SHOT
+  - MONITORING
+- id: can_bus
+  name: Can Bus
+  description: CAN bus communication and error testing
+  proto_package: hal.modules.can_bus
+  config_type: hal.modules.can_bus.Config
+  result_type: hal.modules.can_bus.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/can_bus_lib/can_bus_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: rs485
+  name: Rs485
+  description: RS-485 half-duplex serial bus testing
+  proto_package: hal.modules.rs485
+  config_type: hal.modules.rs485.Config
+  result_type: hal.modules.rs485.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/rs485_lib/rs485_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: analog_input
+  name: Analog Input
+  description: Analog input (ADC) measurement and linearity testing
+  proto_package: hal.modules.analog_input
+  config_type: hal.modules.analog_input.Config
+  result_type: hal.modules.analog_input.Result
+  version: 1
+  status: active
+  category: io
+  source_path: src/analog_input_lib/analog_input_lib.h
+  modes:
+  - SINGLE_SHOT
+  - MONITORING
+  - EVENT_BASED
+- id: pwm_output
+  name: Pwm Output
+  description: PWM output frequency and duty cycle testing
+  proto_package: hal.modules.pwm_output
+  config_type: hal.modules.pwm_output.Config
+  result_type: hal.modules.pwm_output.Result
+  version: 1
+  status: active
+  category: io
+  source_path: src/pwm_output_lib/pwm_output_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: sd_card
+  name: Sd Card
+  description: SD card read/write performance and reliability testing
+  proto_package: hal.modules.sd_card
+  config_type: hal.modules.sd_card.Config
+  result_type: hal.modules.sd_card.Result
+  version: 1
+  status: active
+  category: storage
+  source_path: src/sd_card_lib/sd_card_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: nvme
+  name: Nvme
+  description: NVMe SSD performance and health testing
+  proto_package: hal.modules.nvme
+  config_type: hal.modules.nvme.Config
+  result_type: hal.modules.nvme.Result
+  version: 1
+  status: active
+  category: storage
+  source_path: src/nvme_lib/nvme_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: emmc
+  name: Emmc
+  description: eMMC flash storage testing
+  proto_package: hal.modules.emmc
+  config_type: hal.modules.emmc.Config
+  result_type: hal.modules.emmc.Result
+  version: 1
+  status: active
+  category: storage
+  source_path: src/emmc_lib/emmc_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: battery
+  name: Battery
+  description: Battery charge, health, and capacity testing
+  proto_package: hal.modules.battery
+  config_type: hal.modules.battery.Config
+  result_type: hal.modules.battery.Result
+  version: 1
+  status: active
+  category: power
+  source_path: src/battery_lib/battery_lib.h
+  modes:
+  - SINGLE_SHOT
+  - MONITORING
+  - EVENT_BASED
+- id: bluetooth
+  name: Bluetooth
+  description: Bluetooth radio and pairing testing
+  proto_package: hal.modules.bluetooth
+  config_type: hal.modules.bluetooth.Config
+  result_type: hal.modules.bluetooth.Result
+  version: 1
+  status: active
+  category: connectivity
+  source_path: src/bluetooth_lib/bluetooth_lib.h
+  modes:
+  - SINGLE_SHOT
+  - MONITORING
+- id: mipi_csi
+  name: Mipi Csi
+  description: MIPI CSI-2 camera lane and signal testing
+  proto_package: hal.modules.mipi_csi
+  config_type: hal.modules.mipi_csi.Config
+  result_type: hal.modules.mipi_csi.Result
+  version: 1
+  status: active
+  category: peripherals
+  source_path: src/mipi_csi_lib/mipi_csi_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: mipi_dsi
+  name: Mipi Dsi
+  description: MIPI DSI display lane and signal testing
+  proto_package: hal.modules.mipi_dsi
+  config_type: hal.modules.mipi_dsi.Config
+  result_type: hal.modules.mipi_dsi.Result
+  version: 1
+  status: active
+  category: peripherals
+  source_path: src/mipi_dsi_lib/mipi_dsi_lib.h
+  modes:
+  - SINGLE_SHOT
+  - LONG_TERM
+- id: accelerometer
+  name: Accelerometer
+  description: Accelerometer sensor calibration and range testing
+  proto_package: hal.modules.accelerometer
+  config_type: hal.modules.accelerometer.Config
+  result_type: hal.modules.accelerometer.Result
+  version: 1
+  status: active
+  category: sensors
+  source_path: src/accelerometer_lib/accelerometer_lib.h
+  modes:
+  - SINGLE_SHOT
+  - MONITORING
+  - EVENT_BASED

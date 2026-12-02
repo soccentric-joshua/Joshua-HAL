@@ -1,0 +1,31 @@
+// Source: src/i2c_lib/i2c_lib.h  (class I2c : public TestBase)
+//
+// Field-numbering rules: numbers start at 1, never renumber, mark removed fields reserved.
+
+syntax = "proto3";
+
+package hal.modules.i2c;
+
+import "common.proto";
+
+// Config for the i2c module.
+// Leave test_names empty to run all available tests.
+//
+// Available tests (in declaration order):
+//   testI2cBusPresent
+//   testI2cAddressScan
+//   testI2cReadWrite
+//   testI2cSpeed
+//   testI2cErrorHandling
+//   testI2cConcurrentAccess
+message Config {
+  // Names of individual tests to execute; empty list = run all tests.
+  repeated string test_names = 1;
+}
+
+// Result from a single i2c test run.
+message Result {
+  reserved 1;
+  reserved "test_results";
+  repeated hal.common.TestResult results = 2;
+}
